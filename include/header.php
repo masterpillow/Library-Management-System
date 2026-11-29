@@ -39,6 +39,7 @@ if ($__logged_in && $__role === ROLE_ADMIN) {
   ];
 }
 ?>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="mb-4">
 <nav class="navbar navbar-expand-lg navbar-dark bg-library shadow-sm">
   <div class="container">
@@ -60,6 +61,16 @@ if ($__logged_in && $__role === ROLE_ADMIN) {
           </li>
         <?php endforeach; ?>
       </ul>
+
+      <button id="themeToggle"
+              type="button"
+              class="btn btn-outline-light btn-sm me-2"
+              aria-pressed="false"
+              aria-label="Toggle dark or light mode">
+        <i class="bi bi-moon-stars me-1" aria-hidden="true"></i>
+        <span id="themeToggleLabel">Dark Mode</span>
+      </button>
+
       <?php if ($__logged_in): ?>
         <span class="navbar-text me-3">
           <i class="bi bi-person me-1"></i><?php echo e($_SESSION['user_first']); ?>
@@ -73,3 +84,4 @@ if ($__logged_in && $__role === ROLE_ADMIN) {
   </div>
 </nav>
 </header>
+

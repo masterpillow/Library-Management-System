@@ -88,7 +88,7 @@ function tab_url($m, $q) {
 </head>
 <body>
   <?php include_once (ROOT_PATH . '/include/header.php'); ?>
-  <main class="container">
+  <main id="main-content" class="container" tabindex="-1">
     <?php show_flashes(); ?>
 
     <div class="page-header d-flex flex-wrap justify-content-between align-items-end gap-2">
@@ -130,11 +130,11 @@ function tab_url($m, $q) {
     </p>
 
     <?php if (!$books): ?>
-      <div class="alert alert-light border">No books found. Try a different title, author, or genre.</div>
+      <div class="alert bg-body-tertiary border">No books found. Try a different title, author, or genre.</div>
     <?php else: ?>
-      <div class="table-responsive bg-white rounded shadow-sm">
+      <div class="table-responsive bg-body rounded shadow-sm">
         <table class="table table-hover mb-0">
-          <thead class="table-light">
+          <thead class="table-body-tertiary">
             <tr>
               <th scope="col">Title</th>
               <th scope="col">Author</th>

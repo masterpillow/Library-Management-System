@@ -73,3 +73,31 @@ body > main {
   --bs-nav-link-color: var(--library-green);
   --bs-nav-link-hover-color: var(--library-green-dark);
 }
+
+/* Dark mode & accessibility enhancements */
+:root {
+  --lms-page-bg: #f5f6f4;
+  --lms-focus-ring: #1f4d3a;
+}
+
+[data-bs-theme="dark"] {
+  --lms-page-bg: #121614;
+  --lms-focus-ring: #74c69d;
+}
+
+body {
+  background-color: var(--lms-page-bg);
+}
+
+[data-bs-theme="dark"] .bg-library {
+  background-color: var(--library-green-dark);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--lms-focus-ring);
+  outline-offset: 2px;
+}

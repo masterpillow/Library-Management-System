@@ -21,3 +21,13 @@ $__title = isset($page_title) ? $page_title . ' | Library Management System' : '
 
 <?php /* App styles */ ?>
 <link href="<?php echo BASE_URL; ?>/css/style.css" rel="stylesheet" type="text/css">
+
+<script>
+  (function () {
+    try {
+      if (localStorage.getItem('lms_theme') === 'dark') {
+        document.documentElement.setAttribute('data-bs-theme', 'dark');
+      }
+    } catch (e) {}
+  })();
+</script>

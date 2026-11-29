@@ -77,7 +77,7 @@ function fmt_date($value) {
 </head>
 <body>
   <?php include_once (ROOT_PATH . '/include/header.php'); ?>
-  <main class="container">
+  <main id="main content" class="container">
     <?php show_flashes(); ?>
 
     <div class="page-header">
@@ -111,9 +111,9 @@ function fmt_date($value) {
       <?php if (!$holds): ?>
         <p class="text-secondary">No holds. When every copy of a book is out, place a hold from the <a href="search.php">catalog</a>.</p>
       <?php else: ?>
-        <div class="table-responsive bg-white rounded shadow-sm">
+        <div class="table-responsive bg-body rounded shadow-sm">
           <table class="table mb-0">
-            <thead class="table-light">
+            <thead class="table-body-tertiary">
               <tr><th>Title</th><th>Placed</th><th>Status</th><th class="text-end">Action</th></tr>
             </thead>
             <tbody>
@@ -159,9 +159,9 @@ function fmt_date($value) {
       <?php if (!$current): ?>
         <p class="text-secondary">Nothing checked out right now. Find something in the <a href="search.php">catalog</a>.</p>
       <?php else: ?>
-        <div class="table-responsive bg-white rounded shadow-sm">
+        <div class="table-responsive bg-body rounded shadow-sm">
           <table class="table mb-0">
-            <thead class="table-light">
+            <thead class="table-body-tertiary">
               <tr><th>Title</th><th>Checked out</th><th>Due</th><th class="text-end">Action</th></tr>
             </thead>
             <tbody>
@@ -201,9 +201,9 @@ function fmt_date($value) {
       <?php if (!$history): ?>
         <p class="text-secondary">Books you return will show up here, and you can rate them.</p>
       <?php else: ?>
-        <div class="table-responsive bg-white rounded shadow-sm">
+        <div class="table-responsive bg-body rounded shadow-sm">
           <table class="table mb-0">
-            <thead class="table-light">
+            <thead class="table-body-tertiary">
               <tr><th>Title</th><th>Borrowed</th><th>Returned</th><th>Fine</th><th>Your rating</th></tr>
             </thead>
             <tbody>
