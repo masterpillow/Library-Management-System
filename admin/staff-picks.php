@@ -71,7 +71,7 @@ $books = $db_connection->query(
 
     <div class="table-responsive bg-white rounded shadow-sm">
       <table class="table table-hover mb-0">
-        <thead class="table-light"><tr><th>Title</th><th>Checkouts</th><th>Rating</th><th>Blurb</th><th class="text-end">Action</th></tr></thead>
+        <thead class="table-body-tertiary"><tr><th>Title</th><th>Checkouts</th><th>Rating</th><th>Blurb</th><th class="text-end">Action</th></tr></thead>
         <tbody>
         <?php foreach ($books as $b): ?>
           <tr>

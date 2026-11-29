@@ -230,7 +230,7 @@ function book_fields($genres, $b = null, $prefix = 'new') {
 
     <div class="table-responsive bg-white rounded shadow-sm">
       <table class="table table-hover mb-0">
-        <thead class="table-light">
+        <thead class="table-body-tertiary">
           <tr><th>Title</th><th>Authors</th><th>Genre</th><th>Year</th><th>Copies</th><th>Status</th><th class="text-end">Actions</th></tr>
         </thead>
         <tbody>
