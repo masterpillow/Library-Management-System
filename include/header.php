@@ -39,7 +39,6 @@ if ($__logged_in && $__role === ROLE_ADMIN) {
   ];
 }
 ?>
-<a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="mb-4">
 <nav class="navbar navbar-expand-lg navbar-dark bg-library shadow-sm">
   <div class="container">
