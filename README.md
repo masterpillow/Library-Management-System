@@ -135,9 +135,11 @@ sudo launchctl disable system/org.apache.httpd
 
 **"The library_db database doesn't exist yet."** You opened the login page before creating the database. Open `php/start.php` first.
 
-## Running Tests
+## Bonus Features
 
-Install PHPUnit:
-
-```bash
-composer require --dev phpunit/phpunit
+- **Working Search Functionality** — Members and guests can search the catalog by title, author, or ISBN. Results show availability and link to checkout or hold.
+- **Dark Mode / Light Mode Toggle** — A button in the navbar toggles between light and dark mode. The preference is saved in localStorage so it persists across pages.
+- **Accessibility Feature** — Focus outlines for keyboard users, proper form labels, WCAG contrast, skip-to-content link, and table headers with `scope`.
+- **Well-documented README.md** — Setup instructions, test accounts, features, library rules, database overview, project layout, security notes, and troubleshooting.
+- **mysqli Rollback** — Critical operations (checkout and return) use `begin_transaction()`, `commit()`, and `rollback()` so partial changes are undone if a step fails.
+- **Unit Testing** — PHPUnit tests cover database connection and the search feature. Tests live in `tests/DatabaseTest.php`.
