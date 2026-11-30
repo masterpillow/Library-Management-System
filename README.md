@@ -134,3 +134,10 @@ sudo launchctl disable system/org.apache.httpd
 **"MySQL refused the login for 'root'."** Your MySQL root user has a password. Put it in `DB_PASSWORD` in `php/db_credentials.php`.
 
 **"The library_db database doesn't exist yet."** You opened the login page before creating the database. Open `php/start.php` first.
+
+## Running Tests
+
+Install PHPUnit:
+
+```bash
+composer require --dev phpunit/phpunit
