@@ -78,7 +78,7 @@ $s->close();
 
     <div class="table-responsive bg-white rounded shadow-sm">
       <table class="table table-hover mb-0">
-        <thead class="table-body-tertiary"><tr><th>Copy</th><th>Title</th><th>Member</th><th>Due</th><th class="text-end">Action</th></tr></thead>
+        <thead class="table-body-tertiary"><tr><th scope="col">Copy</th><th scope="col">Title</th><th scope="col">Member</th><th scope="col">Due</th><th scope="col" class="text-end">Action</th></tr></thead>
         <tbody>
         <?php if (!$loans): ?>
           <tr><td colspan="5" class="text-center text-secondary py-4"><?php echo $search !== '' ? 'No checked-out books match that search.' : 'Nothing is checked out right now.'; ?></td></tr>

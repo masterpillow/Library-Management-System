@@ -100,6 +100,7 @@ Rules the database enforces on its own:
 | `php/` | Setup, login, member actions, and shared code |
 | `include/` | Page head, navbar, and footer used by every page |
 | `css/`, `js/` | Styles and the confirm-before-submit script |
+| `tests/` | PHPUnit tests |
 
 To add a page, copy `template.php`. It shows the pattern every page follows: `require_role(...)`, set `$page_name` and `$page_title`, handle POST with `csrf_check()`, then `flash()` a message and `redirect()`.
 
@@ -109,6 +110,19 @@ To add a page, copy `template.php`. It shows the pattern every page follows: `re
 - Every page checks the role before doing anything (`require_role`), and admins can't deactivate or demote themselves.
 - Every form that changes data carries a CSRF token, and actions only run on POST.
 - All SQL uses prepared statements, and everything shown on a page is escaped.
+
+## Running the tests
+
+The tests use the same database login as the app, so start MySQL in XAMPP first. From the project folder:
+
+```
+composer install
+vendor/bin/phpunit --testdox
+```
+
+(No Composer? Download `phpunit.phar` from [phpunit.de](https://phpunit.de) and run `php phpunit.phar --testdox` instead. On Windows use `vendor\bin\phpunit` and make sure XAMPP's `php` folder is on your PATH.)
+
+The tests reset `library_db` to the demo data before they run, and one of them checks a book back in, so **rerun `php/start.php` before demoing**.
 
 ## Troubleshooting
 
@@ -137,9 +151,9 @@ sudo launchctl disable system/org.apache.httpd
 
 ## Bonus Features
 
-- **Working Search Functionality** — Members and guests can search the catalog by title, author, or ISBN. Results show availability and link to checkout or hold.
+- **Working Search Functionality** — Members and guests can search the catalog by title, author, or genre, and switch between all books, books by author, and staff picks. Results show copies available and average rating, with checkout or hold buttons for members.
 - **Dark Mode / Light Mode Toggle** — A button in the navbar toggles between light and dark mode. The preference is saved in localStorage so it persists across pages.
-- **Accessibility Feature** — Focus outlines for keyboard users, proper form labels, WCAG contrast, skip-to-content link, and table headers with `scope`.
+- **Accessibility Feature** — Focus outlines for keyboard users, proper form labels, WCAG contrast, and table headers with `scope` on every table.
 - **Well-documented README.md** — Setup instructions, test accounts, features, library rules, database overview, project layout, security notes, and troubleshooting.
-- **mysqli Rollback** — Critical operations (checkout and return) use `begin_transaction()`, `commit()`, and `rollback()` so partial changes are undone if a step fails.
-- **Unit Testing** — PHPUnit tests cover database connection and the search feature. Tests live in `tests/DatabaseTest.php`.
+- **mysqli Rollback** — Every action that changes more than one table (checkout, return, holds, account creation, password reset, and the admin book, copy, and member pages) uses `begin_transaction()`, `commit()`, and `rollback()` so partial changes are undone if a step fails.
+- **Unit Testing** — 14 PHPUnit tests in `tests/DatabaseTest.php` cover the database connection, catalog search (title, author, genre, staff picks, no match, SQL injection attempt), rollback, and returns (late fine, next hold gets the copy). See [Running the tests](#running-the-tests).

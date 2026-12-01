@@ -176,6 +176,67 @@ function return_loan(mysqli $db, $loan_id) {
   return $msg;
 }
 
+//----------------------------------------------------------------------
+// CATALOG SEARCH (used by user/search.php and tests/DatabaseTest.php)
+//----------------------------------------------------------------------
+// One row per book. Authors are combined, copy counts come from
+// subqueries so a book with two authors isn't counted twice.
+// $query matches title, genre, or any author's full name.
+// $mode is 'all', 'authors' (sorted by author), or 'staff' (staff picks only).
+function search_catalog(mysqli $db, $user_id, $query = '', $mode = 'all') {
+  $query = trim((string)$query);
+  if (!in_array($mode, ['all', 'authors', 'staff'], true)) {
+    $mode = 'all';
+  }
+  $user_id = (int)$user_id;
+  $sql = "
+    SELECT b.book_id, b.title, b.release_year,
+           g.name AS genre,
+           GROUP_CONCAT(DISTINCT CONCAT(a.first_name, ' ', a.last_name)
+                        ORDER BY a.last_name SEPARATOR ', ') AS authors,
+           sp.review_blurb,
+           (SELECT COUNT(*) FROM Copies c WHERE c.book_id = b.book_id AND c.status = 'available') AS available,
+           (SELECT COUNT(*) FROM Copies c WHERE c.book_id = b.book_id AND c.status IN ('available', 'on_loan', 'on_hold')) AS in_circulation,
+           (SELECT ROUND(AVG(r.rating), 1) FROM Ratings r WHERE r.book_id = b.book_id) AS avg_rating,
+           (SELECT COUNT(*) FROM Ratings r WHERE r.book_id = b.book_id) AS rating_count,
+           (SELECT COUNT(*) FROM Loans l JOIN Copies c ON c.copy_id = l.copy_id
+             WHERE c.book_id = b.book_id AND l.user_id = ? AND l.return_date IS NULL) AS my_loan,
+           (SELECT h.status FROM Holds h
+             WHERE h.book_id = b.book_id AND h.user_id = ? AND h.status IN ('waiting', 'ready') LIMIT 1) AS my_hold
+    FROM Books b
+    LEFT JOIN Genres g ON g.genre_id = b.genre_id
+    LEFT JOIN Book_Authors ba ON ba.book_id = b.book_id
+    LEFT JOIN Authors a ON a.author_id = ba.author_id
+    LEFT JOIN Staff_Picks sp ON sp.book_id = b.book_id
+    WHERE b.is_active = 1";
+  $types = 'ii';
+  $params = [$user_id, $user_id];
+
+  if ($query !== '') {
+    // Match title, genre, or any author's full name
+    $sql .= " AND (b.title LIKE ? OR g.name LIKE ?
+                   OR EXISTS (SELECT 1 FROM Book_Authors ba2 JOIN Authors a2 ON a2.author_id = ba2.author_id
+                              WHERE ba2.book_id = b.book_id
+                                AND CONCAT(a2.first_name, ' ', a2.last_name) LIKE ?))";
+    $like = '%' . $query . '%';
+    $types .= 'sss';
+    array_push($params, $like, $like, $like);
+  }
+  if ($mode === 'staff') {
+    $sql .= " AND sp.pick_id IS NOT NULL";
+  }
+  $sql .= " GROUP BY b.book_id";
+  $sql .= ($mode === 'authors') ? " ORDER BY MIN(a.last_name) IS NULL, MIN(a.last_name), b.title"
+                                : " ORDER BY b.title";
+
+  $stmt = $db->prepare($sql);
+  $stmt->bind_param($types, ...$params);
+  $stmt->execute();
+  $books = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+  $stmt->close();
+  return $books;
+}
+
 /* Holds that were set aside but never picked up go back on the shelf
    (or to the next person waiting). Called when circulation pages load. */
 function expire_old_holds(mysqli $db) {

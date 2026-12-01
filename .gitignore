@@ -7,3 +7,7 @@ Thumbs.db
 
 # VS Code settings folder
 .vscode/
+# Composer packages (run composer install)
+vendor/
+composer.lock
+.phpunit.result.cache

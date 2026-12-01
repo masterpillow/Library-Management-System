@@ -290,7 +290,7 @@ function member_fields($roles, $memberships, $m = null) {
 
     <div class="table-responsive bg-body-tertiary rounded shadow-sm">
       <table class="table table-hover mb-0">
-        <thead class="table-body-tertiary"><tr><th>Name</th><th>Username</th><th>Role</th><th>Membership</th><th>Books out</th><th>Fines</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+        <thead class="table-body-tertiary"><tr><th scope="col">Name</th><th scope="col">Username</th><th scope="col">Role</th><th scope="col">Membership</th><th scope="col">Books out</th><th scope="col">Fines</th><th scope="col">Status</th><th scope="col" class="text-end">Actions</th></tr></thead>
         <tbody>
         <?php if (!$people): ?>
           <tr><td colspan="8" class="text-center text-secondary py-4">No accounts found.</td></tr>
