@@ -114,7 +114,7 @@ function fmt_date($value) {
         <div class="table-responsive bg-body rounded shadow-sm">
           <table class="table mb-0">
             <thead class="table-body-tertiary">
-              <tr><th>Title</th><th>Placed</th><th>Status</th><th class="text-end">Action</th></tr>
+              <tr><th scope="col">Title</th><th scope="col">Placed</th><th scope="col">Status</th><th scope="col" class="text-end">Action</th></tr>
             </thead>
             <tbody>
             <?php foreach ($holds as $h): ?>
@@ -162,7 +162,7 @@ function fmt_date($value) {
         <div class="table-responsive bg-body rounded shadow-sm">
           <table class="table mb-0">
             <thead class="table-body-tertiary">
-              <tr><th>Title</th><th>Checked out</th><th>Due</th><th class="text-end">Action</th></tr>
+              <tr><th scope="col">Title</th><th scope="col">Checked out</th><th scope="col">Due</th><th scope="col" class="text-end">Action</th></tr>
             </thead>
             <tbody>
             <?php foreach ($current as $l): ?>
@@ -204,7 +204,7 @@ function fmt_date($value) {
         <div class="table-responsive bg-body rounded shadow-sm">
           <table class="table mb-0">
             <thead class="table-body-tertiary">
-              <tr><th>Title</th><th>Borrowed</th><th>Returned</th><th>Fine</th><th>Your rating</th></tr>
+              <tr><th scope="col">Title</th><th scope="col">Borrowed</th><th scope="col">Returned</th><th scope="col">Fine</th><th scope="col">Your rating</th></tr>
             </thead>
             <tbody>
             <?php foreach ($history as $h): ?>

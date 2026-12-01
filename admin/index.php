@@ -82,7 +82,7 @@ $cards = [
       <?php else: ?>
         <div class="table-responsive bg-white rounded shadow-sm">
           <table class="table mb-0">
-            <thead class="table-body-tertiary"><tr><th>Title</th><th>Copy</th><th>Member</th><th>Due</th><th>Fine so far</th></tr></thead>
+            <thead class="table-body-tertiary"><tr><th scope="col">Title</th><th scope="col">Copy</th><th scope="col">Member</th><th scope="col">Due</th><th scope="col">Fine so far</th></tr></thead>
             <tbody>
             <?php foreach ($overdue as $o): ?>
               <tr>

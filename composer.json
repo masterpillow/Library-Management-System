@@ -1,0 +1,7 @@
+{
+    "name": "masterpillow/library-management-system",
+    "description": "Library Management System (CSC 235 group project)",
+    "require-dev": {
+        "phpunit/phpunit": "^9.6 || ^10.5"
+    }
+}

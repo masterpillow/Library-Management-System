@@ -184,7 +184,7 @@ $books = $db_connection->query("SELECT book_id, title FROM Books WHERE is_active
 
     <div class="table-responsive bg-white rounded shadow-sm">
       <table class="table table-hover mb-0">
-        <thead class="table-body-tertiary"><tr><th>Barcode</th><th>Title</th><th>Status</th><th class="text-end">Change status</th></tr></thead>
+        <thead class="table-body-tertiary"><tr><th scope="col">Barcode</th><th scope="col">Title</th><th scope="col">Status</th><th scope="col" class="text-end">Change status</th></tr></thead>
         <tbody>
         <?php if (!$copies): ?>
           <tr><td colspan="4" class="text-center text-secondary py-4">No copies found.</td></tr>
